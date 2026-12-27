@@ -19,11 +19,11 @@
     .wrap{width:min(1080px,calc(100% - 48px));margin:auto}
     .skip{position:absolute;top:-100px;left:20px;background:white;padding:10px}.skip:focus{top:10px}
     header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
-    .brand{text-decoration:none;font-size:17px;font-weight:750;letter-spacing:.12em}
+    .brand{text-decoration:none;font-size:16px;font-weight:650;letter-spacing:-.02em}
     nav{display:flex;flex-wrap:wrap;gap:12px 22px;font-size:14px}nav a{text-decoration:none}
-    .hero{padding:100px 0 80px;max-width:900px}.eyebrow{font-size:12px;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    h1{font-size:clamp(46px,7.5vw,86px);line-height:1.08;letter-spacing:-.055em;font-weight:550;margin:24px 0 28px}
-    .lead{font-size:clamp(18px,2.1vw,22px);color:var(--muted);max-width:680px}
+    .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:60px;align-items:center;padding:68px 0 62px}
+    h1{font-size:clamp(40px,5vw,66px);line-height:1.15;letter-spacing:-.055em;font-weight:550;margin:14px 0 8px}
+    
     .jump{display:inline-block;margin-top:20px;font-size:14px;font-weight:650;color:var(--accent)}
     section{padding:56px 0;border-top:1px solid var(--line)}
     .section-heading{display:flex;align-items:baseline;gap:18px;margin-bottom:28px}
@@ -35,7 +35,7 @@
     article .tag{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
     h3{font-size:21px;line-height:1.3;font-weight:550;letter-spacing:-.025em;margin:25px 0 16px}article p{font-size:14px;color:var(--muted);margin:0}
     footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:var(--muted)}
-    @media(max-width:700px){.wrap{width:calc(100% - 36px)}.hero{padding:65px 0 55px}.about{grid-template-columns:1fr;gap:20px}.cards{grid-template-columns:1fr}article{min-height:0}section{padding:36px 0}footer{flex-direction:column}}
+    @media(max-width:700px){.wrap{width:calc(100% - 36px)}.hero{padding:40px 0 38px}.about{grid-template-columns:1fr;gap:20px}.cards{grid-template-columns:1fr}article{min-height:0}section{padding:36px 0}footer{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
     .japanese{margin:4px 0 0;font-size:15px;color:var(--muted)}
@@ -72,6 +72,12 @@
     .news-list p{font-size:14px;margin:0;line-height:1.8}.news-list .news-ja{font-size:12px;color:var(--muted);margin-top:5px}.news-list a{text-decoration-color:#b5c9bf;text-decoration-thickness:1px}.news-list a:hover{text-decoration-color:var(--accent)}
     .news-archive{margin-top:22px}.news-archive summary{font-size:13px;padding:5px 0}.news-archive[open] summary{margin-bottom:23px}.news-archive .count{margin-left:7px;font-size:11px}
     @media(max-width:700px){#news .section-heading{flex-wrap:wrap;gap:12px}#news .news-caption{font-size:11px;margin-left:auto}.news-list>li{grid-template-columns:100px minmax(0,1fr);gap:9px 12px;padding:18px 0}.news-list>li>div{grid-column:1 / -1}.news-list p{font-size:13px}.news-list .news-ja{font-size:12px}}
+
+    .hero-identity{min-width:0}.hero-field{margin:0;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.025em}.hero-japanese{font-size:16px;letter-spacing:.13em;color:var(--muted);margin:0 0 25px}
+    .hero-summary{font-size:20px;line-height:1.65;font-weight:400;color:var(--muted);margin:0 0 22px;letter-spacing:-.015em}.hero-research-link{display:inline-flex;align-items:center;gap:20px;font-size:13px;font-weight:550;color:var(--accent);text-decoration:none}.hero-research-link:hover{text-decoration:underline}
+    .hero-affiliation{border-left:1px solid var(--line);padding:7px 0 7px 32px}.hero-role{font-size:12px;letter-spacing:.025em;color:var(--accent);margin:0 0 13px}.hero-university{font-size:19px;font-weight:550;line-height:1.5;letter-spacing:-.02em;margin:0 0 8px}.hero-school{font-size:13px;line-height:1.7;color:var(--muted);margin:0}.hero-location{font-size:12px;color:var(--muted);margin:14px 0 0}.hero-links{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:12px;margin-top:25px;color:var(--accent)}
+    @media(max-width:800px){.hero{gap:32px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hero-affiliation{padding-left:23px}.hero-university{font-size:17px}.hero-summary{font-size:18px}}
+    @media(max-width:600px){.hero{grid-template-columns:1fr;gap:26px}.hero-affiliation{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}.hero-japanese{font-size:14px;margin-bottom:20px}.hero-school br{display:none}.hero-location{margin-top:9px}.hero-links{margin-top:17px}.hero-role{margin-bottom:6px}.hero-summary{font-size:18px}}
   </style>
 </head>
 <body>
@@ -79,15 +85,25 @@
   <div class="wrap">
     <header>
       
-      <a class="brand" href="#main">SHOGO TSUTAKI</a>
+      <a class="brand" href="#main">Shogo Tsutaki</a>
       <nav aria-label="Main navigation"><a href="#news">News</a><a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#presentations">Presentations</a><a href="#cv">CV</a></nav>
     </header>
     <main id="main">
-      <div class="hero">
-        <div class="eyebrow">Shogo Tsutaki · Yokohama National University</div>
-        <h1>Shaping materials.<br>Exploring possibilities.</h1>
-        <p class="lead">I am a doctoral student exploring how particle interfaces and three-dimensional structures can shape the function of ceramic and porous materials.</p>
-        <a class="jump" href="#research">Explore my research <span aria-hidden="true">↗</span></a>
+      <div class="hero" aria-labelledby="intro-name">
+        <div class="hero-identity">
+          <p class="hero-field">Ceramic &amp; porous materials</p>
+          <h1 id="intro-name">Shogo Tsutaki</h1>
+          <p class="hero-japanese" lang="ja">蔦木 将吾</p>
+          <p class="hero-summary">Ceramic additive manufacturing,<br>colloidal processing &amp; porous materials.</p>
+          <a class="hero-research-link" href="#research">Research interests <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-affiliation">
+          <p class="hero-role">Doctoral student</p>
+          <p class="hero-university">Yokohama National University</p>
+          <p class="hero-school">Graduate School of<br>Environment and Information Sciences</p>
+          <p class="hero-location">Yokohama, Japan</p>
+          <div class="hero-links" aria-label="Research profile links"><a href="#publications">Publications</a><a href="https://researchmap.jp/tsutaki_shogo">researchmap <span aria-hidden="true">↗</span></a><a href="https://orcid.org/0009-0003-4440-1826">ORCID <span aria-hidden="true">↗</span></a></div>
+        </div>
       </div>
       <section id="news" aria-labelledby="news-title">
         <div class="section-heading"><span class="number" aria-hidden="true">01</span><h2 id="news-title">News</h2><span class="news-caption">Latest updates / お知らせ</span></div>
